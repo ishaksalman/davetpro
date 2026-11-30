@@ -11,12 +11,14 @@ import { useTheme } from "~/design/theme";
 import { BusinessTypeCard } from "~/features/onboarding/business-type-card";
 import { createBusiness } from "~/lib/auth/create-business";
 import { useSessionContext } from "~/lib/auth/session";
+import { CAN_REGISTER } from "~/lib/registration";
 import { setupBusinessSchema, type SetupBusinessInput } from "~/lib/domain/auth-schemas";
 import { useOnline, useSubmitGuard } from "~/lib/hooks";
 import { clearPendingBusinessType, readPendingBusinessType } from "~/lib/onboarding";
 import { Banner } from "~/ui/Feedback";
 import { Button } from "~/ui/Button";
 import { TextField } from "~/ui/Inputs";
+import { Screen } from "~/ui/Screen";
 import { Text } from "~/ui/Text";
 
 /**
@@ -24,7 +26,7 @@ import { Text } from "~/ui/Text";
  * İşin cinsi sonradan değiştirilemez: gider kategorileri, sözleşme şablonu ve kaynak adı buna göre kurulur.
  * Tanıtımda seçilen tür önden seçilir.
  */
-export default function SetupScreen() {
+function SetupScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const online = useOnline();
@@ -90,4 +92,23 @@ export default function SetupScreen() {
       </FormScrollView>
     </KeyboardAvoidingView>
   );
+}
+
+/** iOS: işletme açılamaz; yalnızca durum bildirilir, dışarıya yönlendirme yapılmaz. */
+function NoBusinessScreen() {
+  const { reload, signOut } = useSessionContext();
+  return (
+    <Screen bottomInset>
+      <View style={{ flex: 1, justifyContent: "center", padding: 16, gap: 16 }}>
+        <Text variant="titleLarge" accessibilityRole="header">İşletme bulunamadı</Text>
+        <Text variant="body" color="textSecondary">Bu hesaba bağlı bir işletme yok.</Text>
+        <Button label="Yeniden kontrol et" variant="secondary" onPress={reload} />
+        <Button label="Çıkış yap" variant="ghost" onPress={signOut} />
+      </View>
+    </Screen>
+  );
+}
+
+export default function SetupRoute() {
+  return CAN_REGISTER ? <SetupScreen /> : <NoBusinessScreen />;
 }

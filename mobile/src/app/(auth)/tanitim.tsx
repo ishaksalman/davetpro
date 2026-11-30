@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { fontFamily } from "~/design/typography";
 import { BrandLogo } from "~/ui/Brand";
 import { Text } from "~/ui/Text";
+import { CAN_REGISTER } from "~/lib/registration";
 import { markOnboardingSeen } from "~/lib/onboarding";
 import { Hero } from "~/features/onboarding/heroes";
 import { DarkScene, O, PillButton, SlideText, StoryHeader, white } from "~/features/onboarding/kit";
@@ -69,7 +70,7 @@ export default function IntroScreen() {
     <DarkScene
       glows={[{ color: s.glow[0], size: 520, x: -130, y: -170, opacity: 0.5 }, { color: s.glow[1], size: 340, x: 160, y: 280, opacity: 0.22 }]}
       header={<StoryHeader step={step} total={SLIDES.length} onSkip={() => void finish("/giris")} onBack={() => setStep(step - 1)} />}
-      footer={<PillButton label={last ? "Hesap oluştur" : "Devam"} icon="chevron-right" onPress={() => (last ? void finish("/kayit") : setStep(step + 1))} />}
+      footer={<PillButton label={last ? (CAN_REGISTER ? "Hesap oluştur" : "Giriş yap") : "Devam"} icon="chevron-right" onPress={() => (last ? void finish(CAN_REGISTER ? "/kayit" : "/giris") : setStep(step + 1))} />}
     >
       <StatusBar style="light" />
       <View style={{ height: 20 }} />

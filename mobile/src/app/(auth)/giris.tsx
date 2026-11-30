@@ -7,6 +7,7 @@ import { useForm } from "~/lib/use-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "~/design/theme";
+import { CAN_REGISTER } from "~/lib/registration";
 import { loginSchema, type LoginInput } from "~/lib/domain/auth-schemas";
 import { useSessionContext } from "~/lib/auth/session";
 import { useOnline, useSubmitGuard } from "~/lib/hooks";
@@ -76,10 +77,14 @@ export default function LoginScreen() {
 
         <View style={{ flex: 1 }} />
         {__DEV__ ? <Button label="Bileşen önizlemesi (yalnızca geliştirme)" variant="ghost" size="S" fullWidth={false} align="center" onPress={() => router.push("/onizleme")} /> : null}
-        <Button label="Hesabınız yok mu? Hesap oluşturun" variant="ghost" size="M" fullWidth={false} align="center" onPress={() => router.push("/kayit")} />
-        <Text variant="footnote" color="textTertiary" align="center">
-          Hesabınızı açtıktan sonra işletme kurulumunu bu uygulamada tamamlarsınız.
-        </Text>
+        {CAN_REGISTER ? (
+          <>
+            <Button label="Hesabınız yok mu? Hesap oluşturun" variant="ghost" size="M" fullWidth={false} align="center" onPress={() => router.push("/kayit")} />
+            <Text variant="footnote" color="textTertiary" align="center">
+              Hesabınızı açtıktan sonra işletme kurulumunu bu uygulamada tamamlarsınız.
+            </Text>
+          </>
+        ) : null}
       </FormScrollView>
     </KeyboardAvoidingView>
   );

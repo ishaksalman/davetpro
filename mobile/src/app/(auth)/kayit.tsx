@@ -2,7 +2,8 @@ import { FormScrollView } from "~/ui/FormScroll";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
 import * as Linking from "expo-linking";
-import { router } from "expo-router";
+import { Redirect, router } from "expo-router";
+import { CAN_REGISTER } from "~/lib/registration";
 import { env } from "~/lib/env";
 import { Controller } from "react-hook-form";
 import { useForm } from "~/lib/use-form";
@@ -46,7 +47,7 @@ function StepHeader({ step, onBack }: { step: number; onBack: () => void }) {
 }
 
 /** Kurulum: 1) işletme tipi 2) hesap (Figma "Onboarding 2026" 05–06). */
-export default function SignUpScreen() {
+function SignUpScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const online = useOnline();
@@ -139,4 +140,9 @@ export default function SignUpScreen() {
       </FormScrollView>
     </KeyboardAvoidingView>
   );
+}
+
+/** iOS'ta bu ekran açılamaz (derin bağlantıyla da). */
+export default function SignUpRoute() {
+  return CAN_REGISTER ? <SignUpScreen /> : <Redirect href="/giris" />;
 }
