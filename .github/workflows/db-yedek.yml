@@ -1,0 +1,102 @@
+# Gece veritabanı yedeği.
+#
+# Supabase ücretsiz planında indirilebilir yedek yok; yanlışlıkla silinen
+# kayıt ya da hatalı migration geri alınamıyordu. Bu iş her gece rolleri,
+# şemayı ve veriyi (auth.users dahil) döker, şifreler ve 30 gün saklanan
+# bir Actions artifact'ı olarak yükler.
+#
+# REPO HERKESE AÇIK: artifact'ları GitHub hesabı olan herkes indirebilir.
+# Bu yüzden dosya şifrelenmeden ASLA yüklenmez. Parola yoksa iş hata verir.
+#
+# Gerekli repo secret'ları (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL  Session pooler bağlantısı (port 5432, 6543 DEĞİL):
+#                    postgresql://postgres.trtydsvmdywozlcctket:<şifre>@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres
+#                    Doğrudan bağlantı (db.<ref>.supabase.co) yalnızca IPv6;
+#                    GitHub sunucularından erişilemiyor.
+#   BACKUP_PASSPHRASE  Uzun, rastgele bir parola. Kaybedilirse yedekler açılamaz;
+#                      parola yöneticisinde saklayın.
+#
+# Geri yükleme (yeni ya da boş bir Supabase projesine):
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in davetpro-<tarih>.tar.gz.enc \
+#     -pass env:BACKUP_PASSPHRASE | tar xz
+#   psql --single-transaction --variable ON_ERROR_STOP=1 \
+#     --file roles.sql --file schema.sql \
+#     --command 'SET session_replication_role = replica' \
+#     --file data.sql --dbname "$HEDEF_DB_URL"
+#
+# Kapsam dışı: Storage dosyaları (işletme logoları). Veritabanında yalnızca
+# kayıtları var; dosyaların kendisi yedeklenmiyor.
+
+name: Veritabanı yedeği
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 03:30 Türkiye saati
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-yedek
+  cancel-in-progress: false
+
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Secret kontrolü
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::SUPABASE_DB_URL ve BACKUP_PASSPHRASE secret'ları tanımlı değil."
+            exit 1
+          fi
+          if [ "${#BACKUP_PASSPHRASE}" -lt 20 ]; then
+            echo "::error::BACKUP_PASSPHRASE en az 20 karakter olmalı."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Döküm al
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p dump
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f dump/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f dump/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f dump/data.sql --use-copy --data-only
+          ls -l dump
+          # Boş ya da yarım döküm sessizce "başarılı" yedek gibi görünmesin.
+          grep -q "CREATE TABLE" dump/schema.sql || { echo "::error::schema.sql tablo içermiyor"; exit 1; }
+          grep -q "COPY \"public\".\"reservations\"\|COPY public.reservations" dump/data.sql \
+            || { echo "::error::data.sql rezervasyon verisi içermiyor"; exit 1; }
+
+      - name: Şifrele
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          AD="davetpro-$(date -u +%Y-%m-%d).tar.gz.enc"
+          tar czf - -C dump . \
+            | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+                -pass env:BACKUP_PASSPHRASE -out "$AD"
+          # Düz metin dökümü diskte bırakma.
+          rm -rf dump
+          echo "AD=$AD" >> "$GITHUB_ENV"
+          ls -l "$AD"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.AD }}
+          path: ${{ env.AD }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
