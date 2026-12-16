@@ -1,5 +1,7 @@
-mobile
-design
-docs
-tanitim
-siparis-animasyonu.html
+# Kalıplar köke sabit: "mobile" tek başına src/app/api/mobile rotasını da
+# dağıtım dışı bırakıyordu (mobil API 404 veriyordu).
+/mobile
+/design
+/docs
+/tanitim
+/siparis-animasyonu.html
