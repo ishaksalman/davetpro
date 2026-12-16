@@ -10,6 +10,7 @@ import { WhatsAppFloat } from "@/components/marketing/whatsapp-float";
 import { ilgiliYazilar, KITLE_ETIKET, KITLE_URUN, tumSluglar, yaziBul } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 import { TRIAL_DAYS } from "@/lib/subscription";
+import { KURUCU } from "@/lib/marka";
 
 export function generateStaticParams() {
   return tumSluglar().map((slug) => ({ slug }));
@@ -106,7 +107,30 @@ export default async function BlogYaziPage({
               <p className="mt-5 text-[1.125rem] leading-relaxed text-mk-body">
                 {yazi.ozet}
               </p>
+              <p className="mt-5 text-[0.875rem] text-mk-muted">
+                Yazan:{" "}
+                <Link href="/hakkimizda" rel="author" className="font-medium text-mk-ink hover:underline">
+                  {KURUCU.ad}
+                </Link>
+                , {KURUCU.unvan}
+              </p>
             </header>
+
+            {yazi.kisaca && yazi.kisaca.length > 0 && (
+              <aside
+                aria-label="Kısaca"
+                className="mt-10 rounded-[20px] border border-mk-line bg-mk-soft px-6 py-5"
+              >
+                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-mk-muted uppercase">
+                  Kısaca
+                </p>
+                <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-[1rem] leading-relaxed text-mk-ink">
+                  {yazi.kisaca.map((k) => (
+                    <li key={k}>{k}</li>
+                  ))}
+                </ul>
+              </aside>
+            )}
 
             <div className="mt-12">
               <Icerik />

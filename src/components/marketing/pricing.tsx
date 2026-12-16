@@ -53,11 +53,13 @@ export function Pricing() {
     <section id="fiyatlar" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <Reveal className="mx-auto max-w-[38rem] text-center">
-          <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-            Fiyatlar
-          </p>
-          <h2 className="mk-title mt-4 text-[clamp(1.9rem,3.6vw,2.75rem)] text-mk-ink">
-            Tek paket, her şey dahil.
+          <h2>
+            <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+              Düğün salonu programı fiyatları
+            </span>
+            <span className="mk-title mt-4 block text-[clamp(1.9rem,3.6vw,2.75rem)] text-mk-ink">
+              Tek paket, her şey dahil.
+            </span>
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
             Kademe yok, ek modül yok. Salon ve kullanıcı sınırı olmadan tüm

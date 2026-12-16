@@ -14,11 +14,13 @@ export function Bento() {
     <section className="bg-mk-tint py-20 lg:py-28">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <Reveal className="max-w-[38rem]">
-          <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-            Farkımız
-          </p>
-          <h2 className="mk-title mt-4 text-[clamp(1.9rem,3.6vw,2.75rem)] text-mk-ink">
-            Genel muhasebe programı değil, salon programı.
+          <h2>
+            <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+              Düğün salonu takip programı
+            </span>
+            <span className="mk-title mt-4 block text-[clamp(1.9rem,3.6vw,2.75rem)] text-mk-ink">
+              Genel ön muhasebe programı değil, salon programı.
+            </span>
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
             Kapora, opsiyonlu tarih, kişi başı fiyat, salon kirası… Bu işin kendi
@@ -116,7 +118,7 @@ export function Bento() {
               </h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-mk-body">
                 Salondayken tarih sorgulayın, kapora girin. Kurulum yok, tarayıcı
-                yeter.
+                yeter; iPhone için App Store&apos;da uygulaması da var.
               </p>
             </div>
           </Reveal>

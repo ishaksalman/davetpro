@@ -35,11 +35,13 @@ export default function BlogPage() {
         <section className="bg-white pt-28 pb-16 lg:pt-36 lg:pb-20">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
             <Reveal className="mx-auto max-w-[42rem] text-center">
-              <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-                Rehber
-              </p>
-              <h1 className="mk-title mt-4 text-[clamp(2rem,4vw,3rem)] text-mk-ink">
-                İşin kendisi üzerine yazılar
+              <h1>
+                <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+                  Düğün salonu ve organizasyon rehberi
+                </span>
+                <span className="mk-title mt-4 block text-[clamp(2rem,4vw,3rem)] text-mk-ink">
+                  İşin kendisi üzerine yazılar
+                </span>
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
                 Rezervasyon, kapora, sözleşme, kârlılık ve teslim süreçleri.

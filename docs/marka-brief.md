@@ -93,7 +93,8 @@ Reklamda öne çıkarılacak olanlar bunlar; hepsi üründe fiilen var.
 
 Bunlar üründe **yok**; görselde veya metinde geçmemeli:
 
-Mobil uygulama (responsive web var, App Store'da uygulama yok) · online kredi
+Android uygulaması (iOS uygulaması App Store'da var ama hesap yalnızca web'den
+açılıyor; Android'de tarayıcı) · online kredi
 kartı tahsilatı (ödeme yöntemi *kaydediliyor*, tahsilat yapılmıyor) · SMS
 gönderimi · otomatik WhatsApp mesajı (hazır metinle WhatsApp'ı *açıyor*,
 kendiliğinden göndermiyor) · müşteri portalı · e-imza · e-fatura / muhasebe

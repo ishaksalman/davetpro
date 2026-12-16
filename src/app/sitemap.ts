@@ -12,13 +12,16 @@ import { yayindakiYazilar } from "@/lib/blog";
  * değiştiğinde güncellenmeli.
  */
 const YOLLAR: { yol: string; oncelik: number; guncellendi: string }[] = [
-  { yol: "", oncelik: 1, guncellendi: "2026-11-01" },
-  { yol: "/fiyatlar", oncelik: 0.8, guncellendi: "2026-11-01" },
-  { yol: "/organizasyon-programi", oncelik: 0.9, guncellendi: "2026-11-01" },
-  { yol: "/fotografci-programi", oncelik: 0.9, guncellendi: "2026-11-01" },
-  { yol: "/dugun-salonu-sozlesme-ornegi", oncelik: 0.8, guncellendi: "2026-11-14" },
-  { yol: "/fotografci-sozlesme-ornegi", oncelik: 0.7, guncellendi: "2026-11-14" },
-  { yol: "/blog", oncelik: 0.7, guncellendi: "2026-11-01" },
+  { yol: "", oncelik: 1, guncellendi: "2026-12-12" },
+  { yol: "/fiyatlar", oncelik: 0.8, guncellendi: "2026-12-12" },
+  { yol: "/organizasyon-programi", oncelik: 0.9, guncellendi: "2026-12-12" },
+  { yol: "/fotografci-programi", oncelik: 0.9, guncellendi: "2026-12-12" },
+  { yol: "/dugun-salonu-sozlesme-ornegi", oncelik: 0.8, guncellendi: "2026-12-12" },
+  { yol: "/fotografci-sozlesme-ornegi", oncelik: 0.7, guncellendi: "2026-12-12" },
+  { yol: "/kapora-makbuzu-ornegi", oncelik: 0.7, guncellendi: "2026-12-12" },
+  { yol: "/organizasyon-fiyat-teklifi-ornegi", oncelik: 0.7, guncellendi: "2026-12-12" },
+  { yol: "/hakkimizda", oncelik: 0.5, guncellendi: "2026-12-12" },
+  { yol: "/blog", oncelik: 0.7, guncellendi: "2026-12-12" },
   { yol: "/gizlilik", oncelik: 0.3, guncellendi: "2026-11-01" },
   { yol: "/kullanim-kosullari", oncelik: 0.3, guncellendi: "2026-11-01" },
 ];

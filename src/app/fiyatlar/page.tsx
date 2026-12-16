@@ -23,7 +23,7 @@ import { sayfaMetadata, sssVerisi, yazilimVerisi, yolVerisi, type Soru } from "@
  * açıklamalar. İki URL aynı metni taşısaydı birbiriyle yarışırlardı.
  */
 export const metadata = sayfaMetadata({
-  baslik: "Fiyatlar · Düğün Salonu Programı",
+  baslik: "Düğün Salonu Programı Fiyatları · Tek Paket",
   aciklama:
     "DavetPro fiyatları: tek paket, salon ve kullanıcı sınırı yok. 6 ve 12 aylık abonelik, 30 gün ücretsiz deneme, kart istenmez. Ödeme ve iptal hakkında her şey.",
   yol: "/fiyatlar",
@@ -57,6 +57,14 @@ const SORULAR: Soru[] = [
       "Hayır. Tek salonla da beş salonla da aynı bedeli ödüyorsunuz. Kullanıcı sayısı için de sınır yok; personelinizi istediğiniz kadar ekleyebilirsiniz.",
   },
   {
+    soru: "Ücretsiz bir sürüm var mı?",
+    cevap: `Süresiz ücretsiz sürüm yok. ${TRIAL_DAYS} gün boyunca tüm özellikleri ücretsiz kullanabilirsiniz; kart istenmez, deneme bitince kendiliğinden ücret alınmaz ve kayıtlarınız silinmez.`,
+  },
+  {
+    soru: "Organizasyon firmaları ve fotoğrafçılar için fiyat farklı mı?",
+    cevap: "Hayır. Düğün salonu, organizasyon firması ve fotoğrafçı aynı paketi aynı fiyatla kullanır; kayıt olurken seçtiğiniz işletme tipi yalnızca panelin düzenini değiştirir.",
+  },
+  {
     soru: "Özelliklerin bir kısmı üst pakette mi?",
     cevap:
       "Hayır, kademe yok. Kârlılık raporları, sözleşme çıktısı, rol bazlı finans kısıtı dahil her şey tek pakette açık.",
@@ -87,11 +95,13 @@ export default function FiyatlarPage() {
         <section className="bg-white pt-28 pb-16 lg:pt-36 lg:pb-20">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
             <Reveal className="mx-auto max-w-[42rem] text-center">
-              <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-                Düğün salonu programı fiyatları
-              </p>
-              <h1 className="mk-title mt-4 text-[clamp(2rem,4vw,3rem)] text-mk-ink">
-                Tek paket, her şey dahil.
+              <h1>
+                <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+                  Düğün salonu programı fiyatları
+                </span>
+                <span className="mk-title mt-4 block text-[clamp(2rem,4vw,3rem)] text-mk-ink">
+                  Tek paket, her şey dahil.
+                </span>
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
                 Kademe yok, ek modül yok, salon ve kullanıcı sınırı yok.{" "}

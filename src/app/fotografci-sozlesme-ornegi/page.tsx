@@ -1,11 +1,13 @@
+import Link from "next/link";
 import { ContractSample } from "@/components/marketing/contract-sample";
+import { MetinBolumu } from "@/components/marketing/metin-bolumu";
 import { sayfaMetadata } from "@/lib/seo";
 import { FOTOGRAF_ETIKETLERI, SOZLESME_SABLONU } from "@/lib/sozlesme-ornegi";
 
 export const metadata = sayfaMetadata({
   baslik: "Fotoğrafçı Sözleşmesi Örneği (Word İndir) · Telif ve Teslim Maddeli",
   aciklama:
-    "Düğün fotoğrafçısı ve video için sözleşme örneği: teslim süresi, kapora, telif ve kullanım hakkı, portfolyo izni, ham dosya saklama. Ücretsiz Word olarak indirin veya yazdırın.",
+    "Düğün fotoğrafçısı ve video için hazır sözleşme örneği (fotoğrafçı müşteri sözleşmesi): teslim süresi, kapora, telif ve kullanım hakkı, portfolyo izni. Ücretsiz Word ve PDF.",
   yol: "/fotografci-sozlesme-ornegi",
   paylasimBasligi: "Fotoğrafçı sözleşmesi örneği · DavetPro",
 });
@@ -20,6 +22,48 @@ export default function Page() {
       giris="Düğün, nişan ve dış çekim için 17 maddelik fotoğraf ve video hizmet sözleşmesi. Teslim süresi, telif ve kullanım hakları, portfolyo izni ve ham dosya saklama maddeleri dahil."
       yol="/fotografci-sozlesme-ornegi"
       yolAdi="Fotoğrafçı sözleşmesi örneği"
+      ekIcerik={
+        <>
+          <MetinBolumu baslik="Fotoğrafçı sözleşmesi nasıl yapılır?">
+            <p>
+              Fotoğrafçı müşteri sözleşmesi (fotoğrafçılık hizmet sözleşmesi) iki
+              şeyi netleştirmek için yapılır: <strong>ne teslim edilecek, ne
+              zaman</strong> ve <strong>fotoğrafları kim, nasıl kullanabilir</strong>.
+              Sorunların çoğu bu ikisinin yazılmamasından çıkar.
+            </p>
+            <ol>
+              <li>
+                <strong>Çekimi tarif edin:</strong> tür (düğün, nişan, dış çekim,
+                stüdyo), tarih, saat aralığı, yer ve buluşma saati.
+              </li>
+              <li>
+                <strong>Paketi kalem kalem yazın:</strong> kaç saat çekim, kaç
+                düzenlenmiş kare, video kurgusu, albüm ölçüsü ve sayfa sayısı.
+              </li>
+              <li>
+                <strong>Teslim süresini rakamla yazın.</strong> Dijital teslim için gün
+                sayısı; albüm için baskı sürecinin hangi adımdan sonra başladığı
+                (ör. müşteri seçimi bildirdikten sonra).
+              </li>
+              <li>
+                <strong>Telif ve kullanım hakkını ayırın.</strong> Eser sahipliği
+                fotoğrafçıda kalır; müşterinin kişisel kullanımı serbest, ticari
+                kullanım yazılı izne bağlıdır. Portfolyo izni ayrıca işaretlenir.
+              </li>
+              <li>
+                <strong>Ödeme, iptal ve ham dosya saklama sürelerini yazın.</strong>
+              </li>
+            </ol>
+            <p>
+              Telif maddesinin ayrıntısı için{" "}
+              <Link href="/blog/fotografci-sozlesmesi-telif">fotoğrafçı sözleşmesinde telif</Link>{" "}
+              yazısına, teslim sürecinin takibi için{" "}
+              <Link href="/blog/fotografci-teslim-takibi">albüm teslim takibi</Link>{" "}
+              yazısına bakın.
+            </p>
+          </MetinBolumu>
+        </>
+      }
       ipuclari={[
         {
           baslik: "Teslim süresi rakamla",

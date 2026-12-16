@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Faq } from "@/components/marketing/faq";
+import { MetinBolumu } from "@/components/marketing/metin-bolumu";
 import { PillLink, SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { WhatsAppFloat } from "@/components/marketing/whatsapp-float";
@@ -23,9 +24,9 @@ import { VERTICALS } from "@/lib/vertical";
  * Aşama ve tür adları sabitlerden geliyor.
  */
 export const metadata = sayfaMetadata({
-  baslik: "Organizasyon Programı · Organizasyon Firmaları İçin",
+  baslik: "Organizasyon Programı · Organizasyon Takip Programı",
   aciklama:
-    "Organizasyon firmaları için iş takvimi, dış mekân takibi, teklif ve talep, kapora ve tahsilat, sözleşme ve organizasyon bazlı kârlılık. 30 gün ücretsiz deneyin.",
+    "Düğün, kına, nişan ve kurumsal organizasyon firmaları için takip programı: iş takvimi, dış mekân, teklif ve talep, kapora ve tahsilat, sözleşme, organizasyon bazlı kâr. 30 gün ücretsiz.",
   yol: "/organizasyon-programi",
   paylasimBasligi: "Organizasyon programı · Tekliften kâra her iş tek panelde",
 });
@@ -86,6 +87,21 @@ const SORULAR: Soru[] = [
       "Nişan, kına, söz, sünnet, davet ve kurumsal etkinlikler aynı takvimde. Raporlarda hangi tür organizasyonu daha çok yaptığınız ve hangisinin daha kârlı olduğu ayrı ayrı görünür.",
   },
   {
+    soru: "Organizasyon fiyat teklifi hazırlayabilir miyim?",
+    cevap:
+      "Evet. Teklif talebe bağlı, numaralı ve geçerlilik süreli çıkar; paket ve ek hizmetler kalem kalem yazılır, yazdırılır ya da PDF kaydedilir. Kazanılan teklif tek tıkla rezervasyona döner. Elle hazırlamak isterseniz ücretsiz Word teklif örneğimiz de var.",
+  },
+  {
+    soru: "Catering firmaları kullanabilir mi?",
+    cevap:
+      "Kişi sayısı ve paket üzerinden çalışan catering işleri takvim, teklif, kapora, tahsilat ve gider takibi için kullanılabilir. Menü reçetesi, malzeme ve stok takibi ise yoktur.",
+  },
+  {
+    soru: "Organizasyon takip programı ile Excel arasındaki fark ne?",
+    cevap:
+      "Excel'de aynı saate iki iş yazılabilir, kalan ödeme formülle hesaplanır ve silinen satır iz bırakmaz. Programda eş zamanlı kapasite aşılamaz, kalan tutar her tahsilatta kendiliğinden güncellenir ve tahsilat kaydı silinemez. Her organizasyonun kârı ayrıca hesaplanır.",
+  },
+  {
     soru: "Personelim fiyatları görmeden çalışabilir mi?",
     cevap:
       "Evet. Finans yetkisi verilmeyen kullanıcı takvimi, müşteriyi ve organizasyon ayrıntısını görür; fiyat, tahsilat ve kârlılık bilgisini görmez.",
@@ -110,11 +126,13 @@ export default function OrganizasyonPage() {
         <section className="bg-white pt-28 pb-16 lg:pt-36 lg:pb-20">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
             <Reveal className="mx-auto max-w-[46rem] text-center">
-              <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-                Organizasyon programı
-              </p>
-              <h1 className="mk-title mt-4 text-[clamp(2rem,4vw,3rem)] text-mk-ink">
-                Tekliften kâra, her organizasyon tek panelde.
+              <h1>
+                <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+                  Organizasyon programı
+                </span>
+                <span className="mk-title mt-4 block text-[clamp(2rem,4vw,3rem)] text-mk-ink">
+                  Tekliften kâra, her organizasyon tek panelde.
+                </span>
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
                 Organizasyon firmaları için iş takvimi, teklif ve talep takibi,
@@ -207,6 +225,50 @@ export default function OrganizasyonPage() {
           </div>
         </section>
 
+        <MetinBolumu baslik="Organizasyon takip programı nasıl çalışır?">
+          <ol>
+            <li>
+              <strong>Talep gelir.</strong> Telefon, Instagram ya da WhatsApp&apos;tan
+              gelen her talep tarih, tür ve kişi sayısıyla kaydedilir; bugün aranacak
+              müşteriler ayrıca listelenir.
+            </li>
+            <li>
+              <strong>Teklif verilir.</strong> Paket ve ek hizmetlerle numaralı,
+              geçerlilik süreli teklif çıkar. Müşteri düşünürken tarih opsiyonla
+              tutulabilir.
+            </li>
+            <li>
+              <strong>Rezervasyon kesinleşir.</strong> Kazanılan talep tek tıkla
+              rezervasyona döner; kapora girilir, sözleşme bilgilerle dolu çıkar ve
+              müşteriye bağlantıyla gönderilir.
+            </li>
+            <li>
+              <strong>İş yapılır, kâr görünür.</strong> Mekân kirası, catering,
+              ses-ışık, nakliye gibi giderler organizasyona bağlanır; işin ne
+              kazandırdığı ayrı görünür.
+            </li>
+          </ol>
+        </MetinBolumu>
+
+        <MetinBolumu baslik="Kimler için?" tinted>
+          <p>
+            Düğün organizasyon firmaları, kına ve nişan organizasyonu yapanlar,
+            sünnet ve davet organizasyonu firmaları, kır düğünü ve dış mekân
+            organizasyonları, kurumsal etkinlik ve lansman düzenleyenler. Kendi
+            salonunuz varsa{" "}
+            <Link href="/">düğün salonu programı</Link> olarak da aynı panel
+            kullanılıyor; fotoğraf ve video ekibiniz varsa{" "}
+            <Link href="/fotografci-programi">fotoğrafçı programına</Link> bakın.
+          </p>
+          <p>
+            Teklif ve sözleşmeyi önce elle denemek isterseniz{" "}
+            <Link href="/organizasyon-fiyat-teklifi-ornegi">organizasyon fiyat teklifi örneği</Link>{" "}
+            ve{" "}
+            <Link href="/dugun-salonu-sozlesme-ornegi">organizasyon hizmet sözleşmesi örneği</Link>{" "}
+            Word olarak indirilebilir.
+          </p>
+        </MetinBolumu>
+
         <Faq
           sorular={SORULAR}
           aciklama="Organizasyon firması programı hakkında en çok sorulanlar."
@@ -222,8 +284,9 @@ export default function OrganizasyonPage() {
             </Reveal>
             <ul className="mx-auto mt-8 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
               {[
+                { href: "/organizasyon-fiyat-teklifi-ornegi", ad: "Organizasyon fiyat teklifi örneği (Word)" },
                 { href: "/blog/organizasyon-fiyat-teklifi", ad: "Organizasyon fiyat teklifinde neler olmalı?" },
-                { href: "/blog/kapora-ne-kadar-alinmali", ad: "Kapora nasıl yazılır? Makbuz örneği" },
+                { href: "/kapora-makbuzu-ornegi", ad: "Kapora makbuzu örneği (Word)" },
                 { href: "/dugun-salonu-sozlesme-ornegi", ad: "Organizasyon hizmet sözleşmesi örneği" },
                 { href: "/blog/dugun-salonu-karlilik-hesabi", ad: "Organizasyonda kârlılık nasıl hesaplanır?" },
               ].map((l) => (

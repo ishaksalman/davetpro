@@ -38,11 +38,13 @@ export function Audiences() {
     <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <Reveal className="mx-auto max-w-[42rem] text-center">
-          <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-            Kimler için
-          </p>
-          <h2 className="mk-title mt-4 text-[clamp(1.9rem,3.4vw,2.5rem)] text-mk-ink">
-            İşinizin cinsine göre kuruluyor
+          <h2>
+            <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+              Düğün salonu, organizasyon ve fotoğrafçı programı
+            </span>
+            <span className="mk-title mt-4 block text-[clamp(1.9rem,3.4vw,2.5rem)] text-mk-ink">
+              İşinizin cinsine göre kuruluyor
+            </span>
           </h2>
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
             Kayıt olurken işinizi seçiyorsunuz; menüler, formlar, sözleşme metni

@@ -29,11 +29,13 @@ function FeatureSection({
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className={cn(flip && "lg:order-2")}>
-            <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-              {eyebrow}
-            </p>
-            <h2 className="mk-title mt-4 text-[clamp(1.9rem,3.4vw,2.5rem)] text-mk-ink">
-              {title}
+            <h2>
+              <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+                {eyebrow}
+              </span>
+              <span className="mk-title mt-4 block text-[clamp(1.9rem,3.4vw,2.5rem)] text-mk-ink">
+                {title}
+              </span>
             </h2>
             <p className="mt-5 max-w-[32rem] text-[1.0625rem] leading-relaxed text-mk-body">
               {body}
@@ -252,7 +254,7 @@ export function FeatureSections() {
   return (
     <div id="nasil-calisir">
       <FeatureSection
-        eyebrow="Takvim"
+        eyebrow="Rezervasyon takvimi"
         title="Boş tarihi telefonda, bir bakışta söyleyin."
         body="Tüm salonlarınız tek takvimde. Müşteri ararken tarihi açıp opsiyon verin; çakışma olduğunda sistem kaydı almaz."
         points={[
@@ -266,7 +268,7 @@ export function FeatureSections() {
       <FeatureSection
         flip
         tinted
-        eyebrow="Tahsilat"
+        eyebrow="Kapora ve tahsilat takibi"
         title="Kapora, ara ödeme ve kalan tutar kendiliğinden."
         // "Ödeme planı" taksit çağrıştırıyordu; üründe taksit tablosu yok,
         // kapora ve tek bir kalan ödeme tarihi var.
@@ -280,7 +282,7 @@ export function FeatureSections() {
       />
 
       <FeatureSection
-        eyebrow="Kârlılık"
+        eyebrow="Gelir-gider ve kârlılık raporu"
         title="Hangi organizasyonun kazandırdığını görün."
         body="Gelir organizasyon tarihine, tahsilat ve gider işlem tarihine göre işlenir. Kârlılık ile nakit akışı birbirine karışmaz."
         points={[

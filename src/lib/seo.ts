@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { env } from "@/lib/env";
 import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/contact";
 import { BILLING_TERMS, PLAN_FEATURES, TRIAL_DAYS } from "@/lib/subscription";
+import { APP_STORE, KURUCU, RESMI_PROFILLER } from "@/lib/marka";
 
 /**
  * Tanıtım sayfalarının arama motoru ve paylaşım bilgileri tek yerde.
@@ -77,6 +78,22 @@ export const mutlak = (yol: string) => `${env.appUrl}${yol === "/" ? "" : yol}`;
 const ORG_ID = () => `${env.appUrl}/#organization`;
 const SITE_ID = () => `${env.appUrl}/#website`;
 const UYGULAMA_ID = () => `${env.appUrl}/#software`;
+const MOBIL_ID = () => `${env.appUrl}/#ios-app`;
+const KURUCU_ID = () => `${env.appUrl}/hakkimizda#kurucu`;
+
+/**
+ * Kurucu — yazıların yazarı. Hakkımızda sayfasındaki görünen bilgiyle aynı;
+ * yazı verisinde Organization yerine gerçek kişi göstermek, "kim yazdı"
+ * sorusuna cevap veriyor (Google'ın içerik kalitesi rehberindeki "Who").
+ */
+export const kurucuVerisi = () => ({
+  "@type": "Person",
+  "@id": KURUCU_ID(),
+  name: KURUCU.ad,
+  jobTitle: KURUCU.unvan,
+  url: mutlak("/hakkimizda"),
+  worksFor: { "@type": "Organization", "@id": ORG_ID(), name: SITE_NAME },
+});
 
 /**
  * Yayıncı her blokta AÇIK yazılıyor: veriler ayrı <script> bloklarında ve
@@ -100,7 +117,19 @@ export function kurulusVerisi() {
       name: SITE_NAME,
       url: mutlak("/"),
       logo: { "@type": "ImageObject", url: mutlak("/icon-512.png"), width: 512, height: 512 },
+      description:
+        "DavetPro, düğün salonları, davet mekânları, organizasyon firmaları ve fotoğrafçılar için Türkçe rezervasyon, kapora, sözleşme ve kârlılık takip programıdır.",
       email: CONTACT_EMAIL,
+      sameAs: [...RESMI_PROFILLER],
+      founder: kurucuVerisi(),
+      knowsAbout: [
+        "Düğün salonu programı",
+        "Düğün salonu rezervasyon takibi",
+        "Kapora ve tahsilat takibi",
+        "Düğün salonu sözleşmesi",
+        "Organizasyon programı",
+        "Fotoğrafçı takip programı",
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
@@ -135,11 +164,12 @@ export function yazilimVerisi() {
     url: mutlak("/"),
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Düğün salonu ve organizasyon yönetim programı",
-    operatingSystem: "Web, iOS, Android (tarayıcı üzerinden)",
+    operatingSystem: "Web (tarayıcı), iOS",
     inLanguage: "tr-TR",
     description:
       "Düğün salonları, organizasyon firmaları ve fotoğrafçılar için rezervasyon takvimi, kapora ve tahsilat takibi, teklif ve sözleşme, gelir-gider ve kârlılık raporları.",
     featureList: PLAN_FEATURES.join(", "),
+    sameAs: [APP_STORE.url],
     publisher: yayinci(),
     offers: BILLING_TERMS.map((t) => ({
       "@type": "Offer",
@@ -150,6 +180,27 @@ export function yazilimVerisi() {
       availability: "https://schema.org/InStock",
       description: `${t.months} aylık kullanım; ${TRIAL_DAYS} gün ücretsiz deneme.`,
     })),
+  };
+}
+
+/**
+ * iOS uygulaması. Uygulama App Store'da "DavetPro Düğün Salonu Programı"
+ * adıyla yayında; hesap web'de açılıyor, uygulama mevcut hesapla giriş için.
+ */
+export function mobilUygulamaVerisi() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": MOBIL_ID(),
+    name: APP_STORE.ad,
+    operatingSystem: "iOS",
+    applicationCategory: "BusinessApplication",
+    inLanguage: "tr-TR",
+    installUrl: APP_STORE.url,
+    url: APP_STORE.url,
+    isPartOf: { "@id": UYGULAMA_ID() },
+    publisher: yayinci(),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
   };
 }
 
@@ -188,6 +239,7 @@ export function yaziVerisi(y: {
   slug: string;
   tarih: string;
   guncellendi?: string;
+  kisaca?: string[];
 }) {
   const adres = mutlak(`/blog/${y.slug}`);
   return {
@@ -201,7 +253,8 @@ export function yaziVerisi(y: {
     mainEntityOfPage: { "@type": "WebPage", "@id": adres },
     url: adres,
     image: `${adres}/opengraph-image`,
-    author: yayinci(),
+    author: kurucuVerisi(),
     publisher: yayinci(),
+    ...(y.kisaca?.length ? { abstract: y.kisaca.join(" ") } : {}),
   };
 }

@@ -12,6 +12,7 @@ import {
 import { VERTICALS } from "@/lib/vertical";
 import { TRIAL_DAYS } from "@/lib/subscription";
 import { Faq } from "@/components/marketing/faq";
+import { MetinBolumu } from "@/components/marketing/metin-bolumu";
 import { JsonLd } from "@/components/seo/json-ld";
 import { sayfaMetadata, yolVerisi, type Soru } from "@/lib/seo";
 
@@ -29,9 +30,9 @@ import { sayfaMetadata, yolVerisi, type Soru } from "@/lib/seo";
  * sayfa bir süre onu anlatmaya devam etmişti.)
  */
 export const metadata = sayfaMetadata({
-  baslik: "Fotoğrafçı Programı · Çekim ve Teslim Takibi",
+  baslik: "Fotoğrafçı Programı · Fotoğrafçı ve Stüdyo Takip Programı",
   aciklama:
-    "Fotoğrafçılar ve stüdyolar için çekim takvimi, ekip ataması, albüm ve dijital teslim takibi, kapora takibi ve telif maddeli sözleşme. 30 gün ücretsiz deneyin.",
+    "Fotoğrafçı takip programı: çekim takvimi ve randevu, ekip ataması, albüm ve dijital teslim takibi, kapora ve tahsilat, telif maddeli sözleşme. Stüdyolar için. 30 gün ücretsiz.",
   yol: "/fotografci-programi",
   paylasimBasligi: "Fotoğrafçı programı · Çekimden albüm teslimine tek panelde",
 });
@@ -92,6 +93,16 @@ const SORULAR: Soru[] = [
       "Hazır gelen sözleşmede eser sahipliğinin fotoğrafçıda kaldığı, müşterinin kişisel kullanım hakkı, ticari kullanımın yazılı izne bağlı olduğu ve portfolyo kullanımı için müşteri onayı maddeleri var. Metni dilediğiniz gibi değiştirebilirsiniz.",
   },
   {
+    soru: "Çekim paketlerimi ve fiyat listemi tanımlayabilir miyim?",
+    cevap:
+      "Evet. Düğün, nişan, dış çekim gibi paketleri ve albüm, klip, drone gibi ek hizmetleri bir kez tanımlarsınız; kayıt açarken seçilir, tutar kendiliğinden hesaplanır. İndirim ayrı satırda görünür.",
+  },
+  {
+    soru: "Fotoğrafçı takip programı ile Excel veya ajanda arasındaki fark ne?",
+    cevap:
+      "Ajandada çekim tarihi durur ama teslimin hangi aşamada olduğu, kimden ne kadar alacak kaldığı ve hangi ekibin nereye gittiği ayrı yerlerde tutulur. Programda bunlar aynı kayıtta: teslim panosu, kalan ödeme ve ekip ataması birlikte görünür.",
+  },
+  {
     soru: "Stüdyo çekimleri ve vesikalık da takip edilebilir mi?",
     cevap:
       "Evet. Düğün ve nişanın yanında dış çekim, vesikalık, portre, stüdyo, ürün ve video/etkinlik işleri aynı takvimde; raporlarda hangi tür işi daha çok yaptığınız ayrı ayrı görünür.",
@@ -116,11 +127,13 @@ export default function FotografciPage() {
         <section className="bg-white pt-28 pb-16 lg:pt-36 lg:pb-20">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
             <Reveal className="mx-auto max-w-[46rem] text-center">
-              <p className="text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
-                Fotoğrafçı programı
-              </p>
-              <h1 className="mk-title mt-4 text-[clamp(2rem,4vw,3rem)] text-mk-ink">
-                Çekimden albüm teslimine tek panelde.
+              <h1>
+                <span className="block text-[0.8125rem] font-semibold tracking-[0.14em] text-mk-muted uppercase">
+                  Fotoğrafçı programı
+                </span>
+                <span className="mk-title mt-4 block text-[clamp(2rem,4vw,3rem)] text-mk-ink">
+                  Çekimden albüm teslimine tek panelde.
+                </span>
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-mk-body">
                 Fotoğrafçılar ve fotoğraf stüdyoları için çekim takvimi, ekip
@@ -232,9 +245,36 @@ export default function FotografciPage() {
           </div>
         </section>
 
+        <MetinBolumu baslik="Fotoğrafçı takip programı kimler için?">
+          <p>
+            Düğün fotoğrafçıları, düğün ve nişan videosu çeken ekipler, dış çekim
+            yapan fotoğrafçılar ve vesikalık, portre, ürün çekimi yapan fotoğraf
+            stüdyoları için. Tek kişilik çalışan fotoğrafçı da birden çok ekibi olan
+            stüdyo da aynı paneli kullanır; ekip ataması gerekiyorsa açılır.
+          </p>
+          <h3>Bir çekimin programdaki yolu</h3>
+          <ol>
+            <li>Müşteri arar; tarih, çekim türü ve paket kaydedilir, kapora girilir.</li>
+            <li>Telif maddeli sözleşme bilgilerle dolu çıkar, müşteriye bağlantıyla gider.</li>
+            <li>Çekim günü hangi ekibin gideceği takvimde görünür.</li>
+            <li>Çekimden sonra iş teslim panosuna düşer: seçim, düzenleme, baskı, teslim.</li>
+            <li>Kalan ödeme ve hedef teslim tarihi yaklaşınca panelde görünür.</li>
+          </ol>
+          <p>
+            Sözleşmeyi önce elle denemek isterseniz{" "}
+            <Link href="/fotografci-sozlesme-ornegi">fotoğrafçı sözleşmesi örneğini</Link>{" "}
+            Word olarak indirebilirsiniz. Teslim gecikmelerinin nedenleri için{" "}
+            <Link href="/blog/fotografci-teslim-takibi">albüm teslim takibi</Link>, fiyat
+            listesi için{" "}
+            <Link href="/blog/dugun-fotografcisi-fiyat-listesi">düğün fotoğrafçısı fiyat listesi</Link>{" "}
+            rehberine bakın.
+          </p>
+        </MetinBolumu>
+
         <Faq
           sorular={SORULAR}
           aciklama="Fotoğrafçı ve stüdyo programı hakkında en çok sorulanlar."
+          tinted
         />
 
         {/* Kapanış */}

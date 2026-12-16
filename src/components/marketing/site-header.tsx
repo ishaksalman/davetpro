@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 const NAV = [
   { label: "Özellikler", href: "/#ozellikler" },
-  { label: "Nasıl çalışır", href: "/#nasil-calisir" },
+  { label: "Organizasyon", href: "/organizasyon-programi" },
   { label: "Fotoğrafçılar", href: "/fotografci-programi" },
   { label: "Fiyatlar", href: "/fiyatlar" },
   { label: "Rehber", href: "/blog" },

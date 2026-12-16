@@ -81,3 +81,23 @@ test("Word indirmesi geçerli bir .docx ve şablonun tüm maddelerini içeriyor"
     assert.ok(!xml.includes("{{"), `${ad}: işlenmemiş yer tutucu kaldı`);
   }
 });
+
+test("Kapora makbuzu ve teklif örneği geçerli .docx ve tüm bölümleri içeriyor", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const os = await import("node:os");
+  const { belgeDocx } = await import("../src/lib/docx.ts");
+  const { KAPORA_MAKBUZU, FIYAT_TEKLIFI } = await import("../src/lib/belge-ornekleri.ts");
+
+  for (const belge of [KAPORA_MAKBUZU, FIYAT_TEKLIFI]) {
+    const dosya = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "docx-")), "belge.docx");
+    fs.writeFileSync(dosya, belgeDocx(belge));
+    execFileSync("unzip", ["-tq", dosya]);
+    const xml = execFileSync("unzip", ["-p", dosya, "word/document.xml"]).toString("utf8");
+    const kacan = belge.bloklar
+      .flatMap((b) => (b.tur === "bolum" ? [b.baslik] : []))
+      .filter((baslik) => !xml.includes(baslik.toLocaleUpperCase("tr-TR")));
+    assert.deepEqual(kacan, [], `${belge.baslik}: Word'de eksik bölüm`);
+    // Yer tutucular köşeli parantezle kalmalı (doldurulacak alan), XML'i bozmamalı.
+    assert.ok(xml.includes("["), `${belge.baslik}: doldurulacak alan yok`);
+  }
+});

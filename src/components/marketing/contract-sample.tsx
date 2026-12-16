@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { FileDown } from "lucide-react";
 import { PrintButton } from "@/app/s/[token]/print-button";
@@ -10,6 +11,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { yolVerisi, type Soru } from "@/lib/seo";
 import { sablonuAyristir } from "@/lib/sozlesme-ornegi";
+import { alanlaraAyir, type Belge } from "@/lib/belge-ornekleri";
 import { TRIAL_DAYS } from "@/lib/subscription";
 
 /**
@@ -26,6 +28,9 @@ import { TRIAL_DAYS } from "@/lib/subscription";
  */
 export function ContractSample({
   sablon,
+  belgeModeli,
+  kopru,
+  ekIcerik,
   etiketler,
   ustBaslik,
   baslik,
@@ -36,7 +41,14 @@ export function ContractSample({
   sorular,
   ilgili,
 }: {
-  sablon: string;
+  /** Sözleşme şablonu ({{alan}} yer tutuculu). `belgeModeli` ile ikisinden biri. */
+  sablon?: string;
+  /** Blok modelli belge (kapora makbuzu, teklif). */
+  belgeModeli?: Belge;
+  /** Belgenin altındaki ürün köprüsü; verilmezse sözleşme metni. */
+  kopru?: { baslik: string; metin: string };
+  /** "Doldururken dikkat edilecekler"den önce: nasıl yapılır, türler vb. */
+  ekIcerik?: ReactNode;
   etiketler?: Record<string, string>;
   ustBaslik: string;
   baslik: string;
@@ -47,7 +59,7 @@ export function ContractSample({
   sorular: Soru[];
   ilgili: { href: string; ad: string }[];
 }) {
-  const belge = sablonuAyristir(sablon, etiketler);
+  const belge = sablon ? sablonuAyristir(sablon, etiketler) : null;
 
   return (
     <div className="mk-scope min-h-svh">
@@ -89,6 +101,9 @@ export function ContractSample({
         <section className="bg-mk-tint py-12 lg:py-16">
           <div className="mx-auto max-w-[1180px] px-3 sm:px-6">
             <article className="contract-sheet sample-sheet mx-auto max-w-[52rem] rounded-[6px] shadow-[0_30px_70px_-40px_rgba(11,18,32,0.45)]">
+              {belgeModeli && <BlokBelge belge={belgeModeli} />}
+              {belge && (
+              <>
               <h2 className="text-center text-[1.125rem] font-bold tracking-[0.06em]">
                 {belge.baslik}
               </h2>
@@ -123,6 +138,8 @@ export function ContractSample({
                   <p className="mt-10 border-t border-mk-line pt-2 text-mk-muted">İmza</p>
                 </div>
               </div>
+              </>
+              )}
             </article>
 
             <p className="no-print mx-auto mt-5 max-w-[52rem] px-2 text-[0.8125rem] leading-relaxed text-mk-muted">
@@ -132,6 +149,8 @@ export function ContractSample({
             </p>
           </div>
         </section>
+
+        {ekIcerik && <div className="no-print">{ekIcerik}</div>}
 
         {/* Doldururken */}
         <section className="no-print bg-white py-16 lg:py-20">
@@ -161,13 +180,11 @@ export function ContractSample({
           <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
             <Reveal className="mx-auto max-w-[46rem] rounded-[28px] bg-mk-ink px-8 py-12 text-center">
               <h2 className="mk-title text-[clamp(1.5rem,2.6vw,2rem)] text-white">
-                Köşeli parantezleri elle doldurmayın
+                {kopru?.baslik ?? "Köşeli parantezleri elle doldurmayın"}
               </h2>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/70">
-                DavetPro&apos;da rezervasyonu girdiğinizde bu sözleşme müşteri, tarih,
-                paket, kapora ve kalan ödeme bilgileriyle dolu hazırlanır. Yazdırın
-                ya da müşteriye WhatsApp&apos;tan bağlantıyla gönderin. Metni kendi
-                maddelerinizle değiştirebilirsiniz.
+                {kopru?.metin ??
+                  "DavetPro'da rezervasyonu girdiğinizde bu sözleşme müşteri, tarih, paket, kapora ve kalan ödeme bilgileriyle dolu hazırlanır. Yazdırın ya da müşteriye WhatsApp'tan bağlantıyla gönderin. Metni kendi maddelerinizle değiştirebilirsiniz."}
               </p>
               <div className="mt-8 flex justify-center">
                 <PillLink href="/kayit">{TRIAL_DAYS} gün ücretsiz deneyin</PillLink>
@@ -206,5 +223,102 @@ export function ContractSample({
         <WhatsAppFloat />
       </div>
     </div>
+  );
+}
+
+/** "[Alan]" parçaları mavi işaretli; baskıda düz metin. */
+function Alanli({ metin }: { metin: string }) {
+  return (
+    <>
+      {alanlaraAyir(metin).map((p, i) =>
+        p.alan ? (
+          <mark
+            key={i}
+            className="rounded bg-[#e8f0ff] px-1 py-px font-medium text-[#1a3fb8] print:bg-transparent print:text-mk-ink"
+          >
+            {p.metin}
+          </mark>
+        ) : (
+          <span key={i}>{p.metin}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+function BlokBelge({ belge }: { belge: Belge }) {
+  return (
+    <>
+      <h2 className="text-center text-[1.125rem] font-bold tracking-[0.06em]">{belge.baslik}</h2>
+      <div className="mt-8 flex flex-col gap-4">
+        {belge.bloklar.map((b, i) => {
+          if (b.tur === "bolum")
+            return (
+              <h3 key={i} className="mt-3 text-[0.9375rem] font-bold uppercase">
+                {b.baslik}
+              </h3>
+            );
+          if (b.tur === "satirlar")
+            return (
+              <dl key={i} className="grid grid-cols-[minmax(0,13rem)_1fr] gap-x-4 gap-y-1.5 text-[0.9375rem]">
+                {b.satirlar.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="text-mk-muted">{k}</dt>
+                    <dd className="text-mk-ink">
+                      <Alanli metin={v} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            );
+          if (b.tur === "tablo")
+            return (
+              <div key={i} className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-[0.875rem]">
+                  <thead>
+                    <tr>
+                      {b.basliklar.map((h) => (
+                        <th key={h} className="border border-mk-line px-3 py-2 font-semibold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.satirlar.map((r, j) => (
+                      <tr
+                        key={j}
+                        className={b.vurguSon && j >= b.satirlar.length - b.vurguSon ? "font-bold" : undefined}
+                      >
+                        {r.map((h, k) => (
+                          <td key={k} className="border border-mk-line px-3 py-2 align-top">
+                            <Alanli metin={h} />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          if (b.tur === "metin")
+            return (
+              <p key={i} className="text-mk-body">
+                <Alanli metin={b.metin} />
+              </p>
+            );
+          return (
+            <div key={i} className="mt-10 grid grid-cols-2 gap-8 text-center text-[0.875rem]">
+              {b.taraflar.map((t) => (
+                <div key={t}>
+                  <p className="font-semibold">{t}</p>
+                  <p className="mt-10 border-t border-mk-line pt-2 text-mk-muted">İmza</p>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }

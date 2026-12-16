@@ -1,4 +1,5 @@
 import { env } from "@/lib/env";
+import { APP_STORE, KURUCU } from "@/lib/marka";
 import { yayindakiYazilar } from "@/lib/blog";
 import { formatMoney } from "@/lib/format";
 import { BILLING_TERMS, PLAN_FEATURES, TRIAL_DAYS } from "@/lib/subscription";
@@ -19,7 +20,8 @@ export function GET() {
 > Düğün salonları, organizasyon firmaları ve fotoğrafçılar için Türkçe, web tabanlı işletme yönetim programı: rezervasyon takvimi, kapora ve tahsilat takibi, teklif ve sözleşme, gelir-gider ve organizasyon bazlı kârlılık.
 
 - Ülke ve dil: Türkiye, Türkçe
-- Kurulum: yok; tarayıcıdan, telefon ve bilgisayarda çalışır
+- Kurulum: yok; tarayıcıdan, telefon ve bilgisayarda çalışır. iPhone uygulaması: ${APP_STORE.url} (hesap web sitesinden açılır)
+- Geliştiren: ${KURUCU.ad}, ${KURUCU.unvan} — ${u}/hakkimizda
 - Deneme: ${TRIAL_DAYS} gün ücretsiz, kart bilgisi istenmez
 - Fiyat: tek paket; ${BILLING_TERMS.map((t) => `${t.label} ${formatMoney(t.price)}`).join(", ")}. Salon ve kullanıcı sayısı sınırsız.
 - Pakete dahil: ${PLAN_FEATURES.join("; ")}
@@ -30,11 +32,19 @@ export function GET() {
 - [Organizasyon programı](${u}/organizasyon-programi): dış mekân ve kendi salon, eş zamanlı iş kapasitesi, teklif ve talep takibi
 - [Fotoğrafçı programı](${u}/fotografci-programi): çekim takvimi, ekip ataması, albüm ve dijital teslim takibi
 - [Fiyatlar](${u}/fiyatlar): paket ve sık sorulanlar
+- [Hakkımızda](${u}/hakkimizda): DavetPro nedir, ne yapar, ne yapmaz
 
-## Ücretsiz kaynaklar
+## Ücretsiz şablonlar
 
 - [Düğün salonu sözleşmesi örneği](${u}/dugun-salonu-sozlesme-ornegi)
 - [Fotoğrafçı sözleşmesi örneği](${u}/fotografci-sozlesme-ornegi)
+- [Kapora makbuzu örneği](${u}/kapora-makbuzu-ornegi)
+- [Organizasyon fiyat teklifi örneği](${u}/organizasyon-fiyat-teklifi-ornegi)
+
+Şablonların hepsi Word (.docx) olarak da indirilebilir; sayfa adresinin sonuna /word eklenir.
+
+## Rehber yazıları
+
 ${yayindakiYazilar()
   .map((y) => `- [${y.baslik}](${u}/blog/${y.slug}): ${y.ozet}`)
   .join("\n")}

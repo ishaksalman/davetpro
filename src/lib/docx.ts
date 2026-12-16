@@ -1,5 +1,6 @@
 // Göreli + uzantılı: tests/seo.test.mts bu dosyayı Node ile doğrudan çalıştırıyor.
 import { sablonuAyristir } from "./sozlesme-ornegi.ts";
+import { alanlaraAyir, type Belge } from "./belge-ornekleri.ts";
 
 /**
  * Sözleşme örneğini Word (.docx) dosyası olarak üretir.
@@ -67,6 +68,10 @@ export function sozlesmeBelgesi(sablon: string, etiketler?: Record<string, strin
     ),
   );
 
+  return belgeXml(govde);
+}
+
+function belgeXml(govde: string[]): string {
   return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
@@ -75,6 +80,74 @@ export function sozlesmeBelgesi(sablon: string, etiketler?: Record<string, strin
     '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>' +
     "</w:sectPr></w:body></w:document>"
   );
+}
+
+/** "[Alan]" parçaları sarı işaretli koşulara dönüşür. */
+const kosulara = (metin: string, ek: Partial<Kosu> = {}): Kosu[] =>
+  alanlaraAyir(metin).map((p) => ({ metin: p.metin, vurgu: p.alan, ...ek }));
+
+const KENAR =
+  '<w:tblBorders>' +
+  ["top", "left", "bottom", "right", "insideH", "insideV"]
+    .map((k) => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="BFC5D2"/>`)
+    .join("") +
+  "</w:tblBorders>";
+
+/** Tam genişlikte tablo; ilk satır kalın başlık. */
+function tablo(satirlar: string[][], o: { baslikSatiri?: boolean; kalinSon?: number } = {}): string {
+  const sutun = Math.max(...satirlar.map((r) => r.length));
+  const genislik = Math.floor(9638 / sutun);
+  const tr = satirlar
+    .map((r, i) => {
+      const kalin =
+        (o.baslikSatiri && i === 0) || (o.kalinSon !== undefined && i >= satirlar.length - o.kalinSon);
+      const tc = r
+        .map(
+          (h) =>
+            `<w:tc><w:tcPr><w:tcW w:w="${genislik}" w:type="dxa"/></w:tcPr>` +
+            paragraf(kosulara(h, kalin ? { kalin: true } : {}), { sonra: 40 }) +
+            "</w:tc>",
+        )
+        .join("");
+      return `<w:tr>${tc}</w:tr>`;
+    })
+    .join("");
+  return (
+    `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>${KENAR}` +
+    '<w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar>' +
+    `</w:tblPr><w:tblGrid>${'<w:gridCol w:w="' + genislik + '"/>'.repeat(sutun)}</w:tblGrid>${tr}</w:tbl>`
+  );
+}
+
+export function genelBelgeXml(belge: Belge): string {
+  const govde: string[] = [
+    paragraf([{ metin: belge.baslik, kalin: true, boyut: 28 }], { ortala: true, sonra: 360 }),
+  ];
+  for (const b of belge.bloklar) {
+    if (b.tur === "bolum") govde.push(paragraf([{ metin: b.baslik.toLocaleUpperCase("tr-TR"), kalin: true }], { once: 240, sonra: 80 }));
+    else if (b.tur === "satirlar") govde.push(tablo(b.satirlar), paragraf([], { sonra: 0 }));
+    else if (b.tur === "tablo")
+      govde.push(tablo([b.basliklar, ...b.satirlar], { baslikSatiri: true, kalinSon: b.vurguSon }), paragraf([], { sonra: 0 }));
+    else if (b.tur === "metin") govde.push(paragraf(kosulara(b.metin), { once: 120 }));
+    else if (b.tur === "imza")
+      govde.push(
+        paragraf([{ metin: b.taraflar.join("\t\t\t\t"), kalin: true }], { once: 720, sonra: 600 }),
+        paragraf([{ metin: b.taraflar.map(() => "İmza:").join("\t\t\t\t\t\t") }]),
+      );
+  }
+  govde.push(
+    paragraf(
+      [
+        {
+          metin:
+            "Genel bir örnektir, hukuki danışmanlık yerine geçmez. Sarı işaretli alanları kendi bilgilerinizle değiştirin. Her kayıt için otomatik doldurmak için: davetpro.com",
+          boyut: 16,
+        },
+      ],
+      { once: 600 },
+    ),
+  );
+  return belgeXml(govde);
 }
 
 const STILLER =
@@ -108,13 +181,34 @@ const BELGE_ILISKI =
 
 /** Şablondan indirilebilir .docx baytları. */
 export function sozlesmeDocx(sablon: string, etiketler?: Record<string, string>): Uint8Array {
+  return paketle(sozlesmeBelgesi(sablon, etiketler));
+}
+
+/** Kapora makbuzu, fiyat teklifi gibi blok modelli belgeler. */
+export function belgeDocx(belge: Belge): Uint8Array {
+  return paketle(genelBelgeXml(belge));
+}
+
+function paketle(documentXml: string): Uint8Array {
   return zipStore([
     ["[Content_Types].xml", ICERIK_TURLERI],
     ["_rels/.rels", KOK_ILISKI],
     ["word/_rels/document.xml.rels", BELGE_ILISKI],
     ["word/styles.xml", STILLER],
-    ["word/document.xml", sozlesmeBelgesi(sablon, etiketler)],
+    ["word/document.xml", documentXml],
   ]);
+}
+
+/** Rota yanıtı: indirme başlıklarıyla .docx. */
+export function docxYaniti(veri: Uint8Array, dosyaAdi: string): Response {
+  return new Response(veri as BodyInit, {
+    headers: {
+      "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "Content-Disposition": `attachment; filename="${dosyaAdi}"`,
+      // Dosya ayrı bir sonuç olarak dizine girmesin; sıralama sayfada toplansın.
+      "X-Robots-Tag": "noindex",
+    },
+  });
 }
 
 /* ------------------------------------------------------------------------- */

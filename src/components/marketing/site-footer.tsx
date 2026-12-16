@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/contact";
+import { APP_STORE, INSTAGRAM_URL } from "@/lib/marka";
 
 /*
  * Altbilgi her tanıtım sayfasında var; buradaki bağlantılar sitenin iç
@@ -9,7 +10,7 @@ import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/contact";
  * de aynı çapaya gidiyordu, fotoğrafçı ve rehber sayfalarına hiç bağlantı
  * yoktu.
  */
-const COLUMNS = [
+const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
     title: "Ürün",
     links: [
@@ -17,23 +18,35 @@ const COLUMNS = [
       { label: "Organizasyon programı", href: "/organizasyon-programi" },
       { label: "Fotoğrafçı programı", href: "/fotografci-programi" },
       { label: "Fiyatlar", href: "/fiyatlar" },
+      { label: "iPhone uygulaması", href: APP_STORE.url, external: true },
     ],
   },
   {
-    title: "Kaynaklar",
+    title: "Ücretsiz şablonlar",
     links: [
       { label: "Düğün salonu sözleşmesi örneği", href: "/dugun-salonu-sozlesme-ornegi" },
       { label: "Fotoğrafçı sözleşmesi örneği", href: "/fotografci-sozlesme-ornegi" },
-      { label: "Kapora makbuzu örneği", href: "/blog/kapora-ne-kadar-alinmali" },
+      { label: "Kapora makbuzu örneği", href: "/kapora-makbuzu-ornegi" },
+      { label: "Organizasyon fiyat teklifi örneği", href: "/organizasyon-fiyat-teklifi-ornegi" },
+    ],
+  },
+  {
+    title: "Rehber",
+    links: [
+      { label: "Düğün salonu programı seçimi", href: "/blog/dugun-salonu-programi-secimi" },
+      { label: "Düğün salonu açmak", href: "/blog/dugun-salonu-acmak" },
+      { label: "Düğün salonu iptali ve kapora iadesi", href: "/blog/dugun-salonu-iptali-kapora-iadesi" },
+      { label: "Kârlılık hesabı", href: "/blog/dugun-salonu-karlilik-hesabi" },
       { label: "Tüm rehberler", href: "/blog" },
     ],
   },
   {
-    title: "Hesap",
+    title: "DavetPro",
     links: [
+      { label: "Hakkımızda", href: "/hakkimizda" },
+      { label: "Instagram", href: INSTAGRAM_URL, external: true },
       { label: "Giriş yap", href: "/giris" },
       { label: "Kayıt ol", href: "/kayit" },
-      { label: "Şifremi unuttum", href: "/sifre-sifirla" },
     ],
   },
 ];
@@ -42,7 +55,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-mk-line bg-mk-soft">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
-        <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] lg:gap-8">
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))] lg:gap-8">
           {/* Marka + iletişim */}
           <div className="max-w-[22rem]">
             <Logo className="text-mk-ink" />
@@ -78,12 +91,22 @@ export function SiteFooter() {
               <ul className="mt-4 flex flex-col gap-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-[0.875rem] text-mk-body transition-colors hover:text-mk-ink"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        rel="noopener"
+                        className="text-[0.875rem] text-mk-body transition-colors hover:text-mk-ink"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-[0.875rem] text-mk-body transition-colors hover:text-mk-ink"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
