@@ -39,7 +39,14 @@
         }
       ],
       "expo-web-browser",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#0B1220"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

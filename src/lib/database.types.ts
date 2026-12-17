@@ -608,6 +608,34 @@ export type Subscription = Timestamps & {
   note: string | null;
 };
 
+/** Kullanıcının push cihazı (0050). Ekleme yalnızca register_push_device RPC'siyle. */
+export type PushDevice = Timestamps & {
+  id: string;
+  business_id: string;
+  user_id: string;
+  token: string;
+  platform: "ios" | "android";
+};
+
+/**
+ * Bildirim tercihleri (0050). Satır yoksa hepsi açık, sabah 08, akşam 20.
+ * Gruplar: odeme (vade, bakiye, haftalık tahsilat), program (bugün, yarın,
+ * 7 gün kala, haftalık özet), talep (yeni, yanıtsız, opsiyon), takip
+ * (sözleşmesiz rezervasyon, teslim).
+ */
+export type NotificationPrefs = Timestamps & {
+  user_id: string;
+  business_id: string;
+  odeme: boolean;
+  program: boolean;
+  talep: boolean;
+  takip: boolean;
+  /** 6–11 */
+  morning_hour: number;
+  /** 17–22 */
+  evening_hour: number;
+};
+
 /** admin_businesses() RPC'sinin bir satırı. */
 export type AdminBusinessRow = {
   business_id: string;

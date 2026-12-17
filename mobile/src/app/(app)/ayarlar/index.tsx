@@ -6,7 +6,7 @@ import { InlineHeader, Screen, ScrollScreen } from "~/ui/Screen";
 
 /**
  * Ayarlar menüsü: kategoriler (web'deki sekmelerle aynı: İşletme, Kullanıcılar, Gider
- * kategorileri). Her satır kendi detay ekranını açar.
+ * kategorileri) ve mobile özel Bildirimler. Her satır kendi detay ekranını açar.
  */
 export default function SettingsMenu() {
   const s = useAppSession();
@@ -21,6 +21,7 @@ export default function SettingsMenu() {
           <ListRow icon="briefcase" title="İşletme" subtitle={s.business.name} onPress={() => router.push("/ayarlar/isletme")} />
           <ListRow icon="users" title="Kullanıcılar" subtitle={members.data ? `${members.data.length} kullanıcı` : "Roller ve yetkiler, davet"} onPress={() => router.push("/ayarlar/kullanicilar")} />
           {canFinance ? <ListRow icon="receipt" title="Gider kategorileri" subtitle={cats.data ? `${cats.data.length} kategori` : "Gider türleri"} onPress={() => router.push("/ayarlar/kategoriler")} /> : null}
+          <ListRow icon="bell" title="Bildirimler" subtitle="Hatırlatmalar ve saatler" onPress={() => router.push("/ayarlar/bildirimler")} />
           <ListRow icon="lock" title="Hesabım" subtitle="E-posta, şifre, erişim süresi" onPress={() => router.push("/hesap")} />
         </ListGroup>
       </ScrollScreen>

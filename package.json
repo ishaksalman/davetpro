@@ -11,7 +11,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "test:db": "node supabase/tests/schema.test.mjs",
     "test:schemas": "node --test tests/schemas.test.mts",
-    "test": "npm run test:schemas && npm run test:errors && npm run test:trend && npm run test:stage && npm run test:vertical && npm run test:messages && npm run test:robots && npm run test:seo && npm run test:blog && npm run test:db && npm run test:salon && npm run test:account && npm run test:invites",
+    "test": "npm run test:schemas && npm run test:errors && npm run test:trend && npm run test:stage && npm run test:vertical && npm run test:messages && npm run test:robots && npm run test:seo && npm run test:blog && npm run test:db && npm run test:salon && npm run test:account && npm run test:invites && npm run test:notifications",
     "test:audit": "node supabase/tests/audit.test.mjs",
     "test:errors": "node --test tests/errors.test.mts",
     "test:trend": "node --test tests/trend.test.mts",
@@ -24,7 +24,8 @@
     "test:blog": "node --test tests/blog.test.mts",
     "test:vertical": "node --test tests/vertical.test.mts",
     "test:messages": "node --test tests/customer-messages.test.mts",
-    "test:invites": "node --test tests/team-invites.test.mts"
+    "test:invites": "node --test tests/team-invites.test.mts",
+    "test:notifications": "node --test tests/notifications.test.mts && node supabase/tests/notifications.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

@@ -7,6 +7,7 @@ import { vertical, type Vertical } from "@/lib/vertical";
 import type { Business, Profile, Subscription } from "@/lib/database.types";
 import { envError } from "../env";
 import { canSeeFinance, isAdmin } from "../permissions";
+import { unregisterPush } from "../push";
 import { supabase } from "../supabase";
 
 export type AppSession = {
@@ -122,6 +123,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    // Önce: RPC oturum ister. Bu telefon çıkıştan sonra bildirim almasın.
+    await unregisterPush();
     await supabase.auth.signOut();
     queryClient.clear();
     setPasswordSetupPending(false);
