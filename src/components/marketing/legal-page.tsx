@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { JsonLd } from "@/components/seo/json-ld";
+import { sayfaVerisi, yolVerisi } from "@/lib/seo";
 
 export type LegalSection = { baslik: string; icerik: ReactNode };
 
@@ -10,14 +13,28 @@ export function LegalPage({
   ozet,
   guncelleme,
   bolumler,
+  yol,
+  ilgili,
 }: {
   baslik: string;
   ozet: string;
   guncelleme: string;
   bolumler: LegalSection[];
+  yol: string;
+  /** Metnin altındaki "Ayrıca bakın" bağlantıları. */
+  ilgili: { href: string; ad: string }[];
 }) {
   return (
     <div className="mk-scope min-h-svh">
+      <JsonLd
+        data={[
+          sayfaVerisi({ ad: baslik, aciklama: ozet, yol }),
+          yolVerisi([
+            { ad: "DavetPro", yol: "/" },
+            { ad: baslik, yol },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main className="bg-white pt-28 pb-20 lg:pt-36">
         <div className="mx-auto max-w-[44rem] px-5 sm:px-6">
@@ -40,6 +57,18 @@ export function LegalPage({
               </section>
             ))}
           </div>
+
+          <p className="mt-12 border-t border-mk-line pt-6 text-[0.9375rem] text-mk-body">
+            Ayrıca bakın:{" "}
+            {ilgili.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " · "}
+                <Link href={l.href} className="font-medium text-mk-ink underline underline-offset-4">
+                  {l.ad}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </main>
       <SiteFooter />

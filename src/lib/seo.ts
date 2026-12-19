@@ -233,6 +233,49 @@ export function yolVerisi(adimlar: { ad: string; yol: string }[]) {
   };
 }
 
+/** Rehber listesi: sayfadaki yazılar, görünen sırayla. */
+export function rehberVerisi(
+  aciklama: string,
+  yazilar: { slug: string; baslik: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": mutlak("/blog"),
+    url: mutlak("/blog"),
+    name: "DavetPro Rehber",
+    description: aciklama,
+    inLanguage: "tr-TR",
+    isPartOf: { "@type": "WebSite", "@id": SITE_ID(), name: SITE_NAME, url: mutlak("/") },
+    publisher: yayinci(),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: yazilar.length,
+      itemListElement: yazilar.map((y, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: y.baslik,
+        url: mutlak(`/blog/${y.slug}`),
+      })),
+    },
+  };
+}
+
+/** Yasal metinler gibi özel türü olmayan düz sayfalar. */
+export function sayfaVerisi(s: { ad: string; aciklama: string; yol: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": mutlak(s.yol),
+    url: mutlak(s.yol),
+    name: s.ad,
+    description: s.aciklama,
+    inLanguage: "tr-TR",
+    isPartOf: { "@type": "WebSite", "@id": SITE_ID(), name: SITE_NAME, url: mutlak("/") },
+    publisher: yayinci(),
+  };
+}
+
 export function yaziVerisi(y: {
   baslik: string;
   ozet: string;

@@ -30,6 +30,8 @@ export function FeatureCards() {
   return (
     <section id="ozellikler" className="border-y border-mk-line bg-white">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-6">
+        {/* Görünmez: kartlar h3, araya h2 girmezse başlık sırası h1'den h3'e atlıyor. */}
+        <h2 className="sr-only">Öne çıkan özellikler</h2>
         <div className="grid divide-y divide-mk-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
           {FEATURES.map((f, i) => (
             <Reveal

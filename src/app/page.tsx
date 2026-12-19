@@ -173,9 +173,10 @@ export default function LandingPage() {
           </div>
           <p>
             Excel&apos;in nerede yetip nerede tıkandığını{" "}
-            <Link href="/blog/excel-ile-dugun-salonu-takibi">ayrı bir yazıda</Link>,
-            program seçerken sorulacak soruları{" "}
-            <Link href="/blog/dugun-salonu-programi-secimi">burada</Link> anlattık.
+            <Link href="/blog/excel-ile-dugun-salonu-takibi">Excel ile düğün salonu takibi</Link>{" "}
+            yazısında, program seçerken sorulacak soruları{" "}
+            <Link href="/blog/dugun-salonu-programi-secimi">düğün salonu programı nasıl seçilir</Link>{" "}
+            yazısında anlattık.
           </p>
         </MetinBolumu>
         <Pricing />

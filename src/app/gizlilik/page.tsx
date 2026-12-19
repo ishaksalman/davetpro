@@ -14,6 +14,11 @@ export default function GizlilikPage() {
   return (
     <LegalPage
       baslik="Gizlilik Politikası"
+      yol="/gizlilik"
+      ilgili={[
+        { href: "/kullanim-kosullari", ad: "Kullanım Koşulları" },
+        { href: "/hakkimizda", ad: "DavetPro hakkında" },
+      ]}
       ozet="DavetPro, düğün salonu, fotoğrafçı ve organizasyon işletmeleri için rezervasyon, tahsilat ve gelir–gider takibi yapan bir uygulamadır. Bu metin, web sitesi ve mobil uygulama için kişisel verilerinizin 6698 sayılı KVKK kapsamında nasıl işlendiğini anlatır."
       guncelleme="19 Aralık 2026"
       bolumler={[

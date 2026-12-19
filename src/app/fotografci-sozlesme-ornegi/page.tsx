@@ -61,6 +61,11 @@ export default function Page() {
               <Link href="/blog/fotografci-teslim-takibi">albüm teslim takibi</Link>{" "}
               yazısına bakın.
             </p>
+            <p>
+              Her çekimde aynı alanları yeniden doldurmak istemiyorsanız{" "}
+              <Link href="/fotografci-programi">fotoğrafçı programı</Link> sözleşmeyi
+              çekim kaydından dolu hazırlar, albüm teslimini de aynı yerde takip eder.
+            </p>
           </MetinBolumu>
         </>
       }

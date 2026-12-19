@@ -52,6 +52,19 @@ export default function Page() {
                 yazın ve kapora makbuzunda bu numaraya atıf yapın.
               </li>
             </ol>
+            <p>
+              Bu bilgileri her müşteride yeniden yazmak istemiyorsanız{" "}
+              <Link href="/">düğün salonu programı</Link> sözleşmeyi rezervasyon
+              kaydından dolu hazırlar. Programları karşılaştırırken{" "}
+              <Link href="/blog/dugun-salonu-programi-secimi">
+                düğün salonu programı seçerken sorulacak 10 soru
+              </Link>
+              , şimdilik tabloyla ilerliyorsanız{" "}
+              <Link href="/blog/excel-ile-dugun-salonu-takibi">
+                Excel ile düğün salonu takibi
+              </Link>{" "}
+              yazısı işinize yarar.
+            </p>
           </MetinBolumu>
 
           <MetinBolumu baslik="Kiralama sözleşmesi mi, organizasyon hizmet sözleşmesi mi?" tinted>

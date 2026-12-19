@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/seo/json-ld";
-import { sayfaMetadata, yolVerisi } from "@/lib/seo";
+import { rehberVerisi, sayfaMetadata, yolVerisi } from "@/lib/seo";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -10,10 +10,12 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { KITLE_ETIKET, yayindakiYazilar } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 
+const ACIKLAMA =
+  "Düğün salonu, organizasyon firması ve fotoğraf stüdyosu işletmek üzerine rehberler: rezervasyon, kapora, sözleşme, fiyat teklifi, kârlılık ve teslim süreçleri.";
+
 export const metadata = sayfaMetadata({
   baslik: "Rehber · Düğün Salonu ve Fotoğrafçı İşletme Yazıları",
-  aciklama:
-    "Düğün salonu, organizasyon firması ve fotoğraf stüdyosu işletmek üzerine rehberler: rezervasyon, kapora, sözleşme, fiyat teklifi, kârlılık ve teslim süreçleri.",
+  aciklama: ACIKLAMA,
   yol: "/blog",
   paylasimBasligi: "DavetPro Rehber · İşin kendisi üzerine yazılar",
 });
@@ -24,10 +26,13 @@ export default function BlogPage() {
   return (
     <div className="mk-scope min-h-svh">
       <JsonLd
-        data={yolVerisi([
-          { ad: "DavetPro", yol: "/" },
-          { ad: "Rehber", yol: "/blog" },
-        ])}
+        data={[
+          rehberVerisi(ACIKLAMA, yazilar),
+          yolVerisi([
+            { ad: "DavetPro", yol: "/" },
+            { ad: "Rehber", yol: "/blog" },
+          ]),
+        ]}
       />
       <SiteHeader />
 

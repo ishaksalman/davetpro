@@ -13,6 +13,11 @@ export default function KullanimKosullariPage() {
   return (
     <LegalPage
       baslik="Kullanım Koşulları"
+      yol="/kullanim-kosullari"
+      ilgili={[
+        { href: "/gizlilik", ad: "Gizlilik Politikası" },
+        { href: "/fiyatlar", ad: "Fiyatlar" },
+      ]}
       ozet="DavetPro web sitesini ve mobil uygulamasını kullanarak aşağıdaki koşulları kabul etmiş olursunuz. Kabul etmiyorsanız hizmeti kullanmayın."
       guncelleme="26 Ekim 2026"
       bolumler={[
