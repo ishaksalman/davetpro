@@ -22,7 +22,7 @@ const YOLLAR: { yol: string; oncelik: number; guncellendi: string }[] = [
   { yol: "/organizasyon-fiyat-teklifi-ornegi", oncelik: 0.7, guncellendi: "2026-12-12" },
   { yol: "/hakkimizda", oncelik: 0.5, guncellendi: "2026-12-12" },
   { yol: "/blog", oncelik: 0.7, guncellendi: "2026-12-12" },
-  { yol: "/gizlilik", oncelik: 0.3, guncellendi: "2026-11-01" },
+  { yol: "/gizlilik", oncelik: 0.3, guncellendi: "2026-12-19" },
   { yol: "/kullanim-kosullari", oncelik: 0.3, guncellendi: "2026-11-01" },
 ];
 

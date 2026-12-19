@@ -1,3 +1,5 @@
+import { olcumKimligi } from "@/lib/analitik";
+
 /**
  * Ortam değişkenleri tek yerden okunur; eksikse uygulama sessizce
  * yanlış davranmak yerine açık bir hata verir.
@@ -42,6 +44,10 @@ export const env = {
       );
     }
     return "http://localhost:3000";
+  },
+  /** GA4 ölçüm kimliği (G-…). Tanımlı değilse ölçüm ve izin bandı tamamen kapalı. */
+  get gaId() {
+    return olcumKimligi(process.env.NEXT_PUBLIC_GA_ID);
   },
   /**
    * Havale bilgileri. Kişisel hesap bilgisi olduğu için depoda değil, ortam

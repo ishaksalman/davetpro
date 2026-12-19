@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { env } from "@/lib/env";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -62,6 +63,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const gaKimligi = env.gaId;
   return (
     <html
       lang="tr"
@@ -71,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Tooltip'ler tüm ağaçta kullanıldığı için sağlayıcı kökte duruyor. */}
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster position="top-right" richColors closeButton />
+        {gaKimligi && <GoogleAnalytics kimlik={gaKimligi} />}
       </body>
     </html>
   );

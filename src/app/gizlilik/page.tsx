@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IzinTercihi } from "@/components/analytics/izin-tercihi";
 import { LegalPage } from "@/components/marketing/legal-page";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
@@ -14,7 +15,7 @@ export default function GizlilikPage() {
     <LegalPage
       baslik="Gizlilik Politikası"
       ozet="DavetPro, düğün salonu, fotoğrafçı ve organizasyon işletmeleri için rezervasyon, tahsilat ve gelir–gider takibi yapan bir uygulamadır. Bu metin, web sitesi ve mobil uygulama için kişisel verilerinizin 6698 sayılı KVKK kapsamında nasıl işlendiğini anlatır."
-      guncelleme="26 Ekim 2026"
+      guncelleme="19 Aralık 2026"
       bolumler={[
         {
           baslik: "Kimin verisi, kim sorumlu?",
@@ -39,6 +40,7 @@ export default function GizlilikPage() {
               <li>İşletmenizin girdiği kayıtlar: müşteri adı ve telefonu, rezervasyonlar, tahsilat ve giderler, talepler, teklifler, sözleşmeler ve notlar.</li>
               <li>Abonelik: deneme/abonelik durumu, erişim bitiş tarihi ve ödeme eşleştirme için referans kodu. Kart bilgisi istemiyoruz ve saklamıyoruz.</li>
               <li>Teknik veriler: oturum çerezleri ve hizmetin güvenliği için gereken kayıtlar.</li>
+              <li>İzin verdiyseniz: herkese açık sayfalarımıza ait ziyaret istatistikleri (Google Analytics).</li>
               <li>İzin verdiyseniz: ticari ileti tercihi (zorunlu değildir).</li>
             </ul>
           ),
@@ -67,6 +69,25 @@ export default function GizlilikPage() {
                 Altyapı sağlayıcılarımızın sunucuları yurt dışında bulunabilir; bu durumda aktarım KVKK&apos;nın
                 yurt dışına aktarım hükümlerine uygun olarak yapılır.
               </p>
+            </>
+          ),
+        },
+        {
+          baslik: "Çerezler ve ziyaret ölçümü",
+          icerik: (
+            <>
+              <p>
+                Oturum çerezleri giriş yapabilmeniz için zorunludur. Bunun dışında, yalnızca{" "}
+                <strong>izin verirseniz</strong>, web sitemizin hangi sayfalarının ziyaret edildiğini ve
+                ziyaretlerin nereden geldiğini anlamak için Google Analytics kullanırız. İzin vermediğinizde
+                Google Analytics yüklenmez ve çerez bırakmaz.
+              </p>
+              <ul>
+                <li>Ölçüm yalnızca tanıtım, blog, giriş ve kayıt sayfalarında çalışır; işletmenizin kayıtlarını gördüğünüz ekranlar ve sözleşme bağlantıları ölçülmez.</li>
+                <li>Google&apos;a ziyaret edilen sayfa, yönlendiren site, cihaz ve tarayıcı türü ile yaklaşık konum bilgisi iletilir. Reklam özellikleri kapalıdır.</li>
+                <li>Kullanılan çerezler <strong>_ga</strong> ve <strong>_ga_</strong> ile başlayanlardır; en fazla 2 yıl saklanır. Veriler Google&apos;ın yurt dışındaki sunucularında işlenebilir.</li>
+              </ul>
+              <IzinTercihi />
             </>
           ),
         },
