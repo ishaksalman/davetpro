@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { kayitBildir } from "@/components/analytics/google-analytics";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -9,6 +10,17 @@ import { registerAction, type AuthState } from "../actions";
 
 export function RegisterForm() {
   const [state, formAction] = useActionState<AuthState, FormData>(registerAction, {});
+
+  /*
+   * Bildirim yalnızca hesap açılınca geliyor. Zaten kayıtlı bir e-posta da aynı
+   * bildirimi alıyor (Supabase adresin kayıtlı olduğunu açık etmiyor), o yüzden
+   * sayı az da olsa fazla çıkabilir. Ayırt edip istemciye söylemek, adresin
+   * kayıtlı olduğunu sızdırırdı.
+   */
+  const kayitOldu = Boolean(state.notice);
+  useEffect(() => {
+    if (kayitOldu) kayitBildir();
+  }, [kayitOldu]);
 
   if (state.notice) {
     return <FormNotice message={state.notice} />;

@@ -85,6 +85,7 @@ export default function GizlilikPage() {
               <ul>
                 <li>Ölçüm yalnızca tanıtım, blog, giriş ve kayıt sayfalarında çalışır; işletmenizin kayıtlarını gördüğünüz ekranlar ve sözleşme bağlantıları ölçülmez.</li>
                 <li>Google&apos;a ziyaret edilen sayfa, yönlendiren site, cihaz ve tarayıcı türü ile yaklaşık konum bilgisi iletilir. Reklam özellikleri kapalıdır.</li>
+                <li>Kayıt formu gönderildiğinde yalnızca bir kaydın yapıldığı bilgisi iletilir; forma yazdıklarınız iletilmez.</li>
                 <li>Kullanılan çerezler <strong>_ga</strong> ve <strong>_ga_</strong> ile başlayanlardır; en fazla 2 yıl saklanır. Veriler Google&apos;ın yurt dışındaki sunucularında işlenebilir.</li>
               </ul>
               <IzinTercihi />

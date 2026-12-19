@@ -78,6 +78,14 @@ function sayfaGoruntule(kimlik: string) {
   sonAdres = adres;
 }
 
+/**
+ * GA4'ün önerilen "sign_up" etkinliği. Yalnızca kaydın yapıldığı bildirilir;
+ * formdaki hiçbir bilgi gönderilmez. Ölçüm başlamadıysa (izin yok) sessizce geçer.
+ */
+export function kayitBildir() {
+  if (baslatildi) gtag("event", "sign_up", { method: "eposta" });
+}
+
 /** Herkese açık sayfalarda, ziyaretçi izin verdiyse GA4 ölçümü; vermediyse izin bandı. */
 export function GoogleAnalytics({ kimlik }: { kimlik: string }) {
   const yol = usePathname();
