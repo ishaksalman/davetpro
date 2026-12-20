@@ -76,6 +76,37 @@ Dürüst olalım:
 
 Bu tabloda Excel yeterlidir ve yazılım almak için acele etmenize gerek yok.
 
+## Excel'de tutacaksanız: hangi sütunlar, hangi formül?
+
+Excel size yetiyorsa tabloyu baştan doğru kurun. Her satır bir organizasyon olsun:
+
+| Sütun | Ne yazılır |
+|---|---|
+| A · Tarih | Organizasyon günü |
+| B · Salon | Tek salonunuz varsa da yazın |
+| C · Başlangıç | 19:00 gibi, saat biçiminde |
+| D · Bitiş | 23:30 gibi |
+| E · Müşteri | Ad soyad |
+| F · Toplam bedel | İndirimden sonraki tutar |
+| G · Tahsil edilen | Kapora dahil, bugüne kadar alınan |
+| H · Kalan | `=F2-G2` |
+| I · Kalanın son tarihi | Sözleşmedeki tarih |
+| J · Çakışma | Aşağıdaki formül |
+
+Çakışmayı gösteren formül (J2 hücresine yazıp aşağı doğru çoğaltın):
+
+```
+=EĞER(TOPLA.ÇARPIM(($A$2:$A$500=A2)*($B$2:$B$500=B2)*($C$2:$C$500<D2)*($D$2:$D$500>C2))>1;"ÇAKIŞMA";"")
+```
+
+Aynı gün, aynı salonda saatleri üst üste gelen iki satırın ikisinde de "ÇAKIŞMA" yazar.
+
+Üç sınırı var:
+
+- **Uyarır, engellemez.** Kayıt yine yazılır; hücreye bakmayan görmez.
+- **Gece yarısını geçen düğünü yakalamaz.** Bitiş 00:30 ise saat başlangıçtan küçük görünür. Bitişi 23:59 yazın ve not düşün.
+- **Aradaki hazırlık süresini hesaba katmaz.** 17:00'de biten nişanla 17:00'de başlayan düğün çakışma sayılmaz.
+
 ## Ne zaman tıkanır?
 
 - Birden fazla kişi kayıt giriyorsa

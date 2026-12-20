@@ -133,6 +133,7 @@ const YAZILAR: Kayit[] = [
     ozet:
       "Excel kötü bir araç değil ve çoğu işletmede yeterli. Ama altı belirli noktada tıkanıyor. Hangisi sizde varsa sorun sizde değil, aracın sınırında.",
     tarih: "2026-10-08",
+    guncellendi: "2026-12-20",
     kitle: "ikisi",
     kisaca: [
       "Excel tek kişinin tuttuğu, az organizasyonlu bir salon için çoğu zaman yeterlidir.",
