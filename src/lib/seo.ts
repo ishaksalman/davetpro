@@ -120,6 +120,7 @@ export function kurulusVerisi() {
       description:
         "DavetPro, düğün salonları, davet mekânları, organizasyon firmaları ve fotoğrafçılar için Türkçe rezervasyon, kapora, sözleşme ve kârlılık takip programıdır.",
       email: CONTACT_EMAIL,
+      telephone: `+90${CONTACT_WHATSAPP.replace(/\D/g, "").replace(/^0/, "")}`,
       sameAs: [...RESMI_PROFILLER],
       founder: kurucuVerisi(),
       knowsAbout: [
