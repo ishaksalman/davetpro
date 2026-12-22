@@ -38,7 +38,7 @@ type Kayit = Yazi & { icerik: () => Promise<{ default: ComponentType }> };
 const YAZILAR: Kayit[] = [
   {
     slug: "ayni-gune-iki-dugun-cakisma",
-    baslik: "Aynı güne iki düğün: çakışma nasıl önlenir?",
+    baslik: "Düğün salonunda çift rezervasyon: aynı güne iki düğün nasıl önlenir?",
     ozet:
       "Çift rezervasyon defterle de takvimle de olabiliyor. Sorunun neden insan dikkatiyle çözülemediğini ve yazılımın nerede devreye girmesi gerektiğini anlatıyoruz.",
     tarih: "2026-09-29",
@@ -73,7 +73,7 @@ const YAZILAR: Kayit[] = [
     ozet:
       "Düğün ve organizasyonda yaygın kapora oranı, tarihe kalan süreye göre ayarlama, sözleşmedeki iade maddesi ve kalan ödemenin tarihi. Makbuz örneği ayrı sayfada.",
     tarih: "2026-10-01",
-    guncellendi: "2026-12-12",
+    guncellendi: "2026-12-23",
     kitle: "salon",
     kisaca: [
       "Düğün ve organizasyon işlerinde yaygın kapora oranı toplam bedelin yaklaşık %20–30'udur.",
@@ -208,7 +208,7 @@ const YAZILAR: Kayit[] = [
     slug: "dugun-salonu-acmak",
     baslik: "Düğün salonu açmak: ruhsat, gerekli belgeler ve maliyet kalemleri",
     ozet:
-      "Düğün salonu açarken izlenecek sıra: ruhsata uygun bina, işyeri açma ve çalışma ruhsatı, gerekli belgeler, açılış ve organizasyon maliyeti, başa baş hesabı ve ilk sezon planı.",
+      "Düğün salonu açmak için gerekenler: ruhsat şartları ve ruhsatı kimin verdiği, gerekli belgeler, kır düğünü mekânları için notlar, ne kadara mal olacağının hesabı ve ne zaman kâra geçileceği.",
     tarih: "2026-12-12",
     kitle: "salon",
     kisaca: [
